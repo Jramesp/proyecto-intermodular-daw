@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitPlan: organiza tus rutinas, registra tus entrenamientos y consulta tu progreso.">
+  <title>FitPlan | Tu espacio de entrenamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="barra-lateral">
+      <a class="brand" href="#inicio" aria-label="FitPlan, inicio">
+        <span class="brand-mark">F<span>.</span></span>
+        <span class="brand-name">fitplan</span>
+      </a>
+
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav class="main-nav" aria-label="Menú principal">
+        <button class="nav-link active" data-seccion="inicio"><span class="nav-icon">⌂</span> Inicio</button>
+        <button class="nav-link" data-seccion="rutinas"><span class="nav-icon">▤</span> Mis rutinas</button>
+        <button class="nav-link" data-seccion="entrenamientos"><span class="nav-icon">◷</span> Entrenamientos</button>
+        <button class="nav-link" data-seccion="progreso"><span class="nav-icon">↗</span> Mi progreso</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <strong>Pequeños pasos, grandes cambios.</strong>
+          <p>La constancia es la clave. Sigue a tu ritmo.</p>
+        </div>
+        <a class="repo-link" data-repo-link href="#repositorio" target="_blank" rel="noopener noreferrer">
+          <span>↗</span> Ver repositorio
+        </a>
+        <div class="sidebar-user">
+          <div class="avatar">JM</div>
+          <div><strong>Mi cuenta</strong><small>Versión de demostración</small></div>
+          <span class="user-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="boton-menu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">FITPLAN <span>/</span> <strong id="nombre-seccion">INICIO</strong></div>
+        <div class="topbar-right">
+          <span class="demo-tag"><span></span> DEMO</span>
+          <div class="top-avatar">JM</div>
+        </div>
+      </header>
+
+      <section class="page-section visible" id="seccion-inicio">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">TU ESPACIO DE ENTRENAMIENTO</p>
+            <h1>¡Vamos a por ello! <span class="wave">✦</span></h1>
+            <p class="intro-text">Organiza tus entrenamientos y sigue avanzando hacia tus objetivos.</p>
+          </div>
+          <button class="button button-primary" data-abrir-modal="modal-entrenamiento"><span>＋</span> Registrar entrenamiento</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-kicker">TU OBJETIVO, TU RITMO</span>
+            <h2>Cada entrenamiento<br>cuenta.</h2>
+            <p>Ten tus rutinas organizadas, registra tus sesiones y consulta cómo vas progresando.</p>
+            <button class="button button-light" data-ir="rutinas">Ver mis rutinas <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-circle"><span>FP</span></div>
+            <div class="floating-stat"><span>✦</span><div><strong>Constancia</strong><small>Un día más, un paso más</small></div></div>
+            <div class="floating-line"></div>
+          </div>
+          <div class="hero-decoration">FIT<br>PLAN</div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">RESUMEN</p><h2>Tu actividad</h2></div>
+          <span class="muted-note">Datos de ejemplo</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon green">▤</div><div class="stat-label">Rutinas creadas</div><div class="stat-number" id="total-rutinas">3</div><div class="stat-foot">Tus planes de entrenamiento</div></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><div class="stat-label">Sesiones registradas</div><div class="stat-number" id="total-sesiones">8</div><div class="stat-foot">Entrenamientos guardados en esta demo</div></article>
+          <article class="stat-card"><div class="stat-icon violet">↗</div><div class="stat-label">Tiempo entrenado</div><div class="stat-number">6,5 <small>h</small></div><div class="stat-foot">Ejemplo de actividad semanal</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel routine-panel">
+            <div class="panel-heading"><div><p class="eyebrow">PLANIFICACIÓN</p><h2>Mis rutinas</h2></div><button class="text-button" data-ir="rutinas">Ver todas <span>→</span></button></div>
+            <div class="routine-list" id="lista-resumen-rutinas">
+              <article class="routine-item"><div class="routine-symbol symbol-lime">P</div><div class="routine-info"><strong>Pecho y tríceps</strong><span>6 ejercicios · 50 min aprox.</span></div><span class="routine-level">Fuerza</span></article>
+              <article class="routine-item"><div class="routine-symbol symbol-peach">E</div><div class="routine-info"><strong>Espalda y bíceps</strong><span>5 ejercicios · 45 min aprox.</span></div><span class="routine-level">Fuerza</span></article>
+              <article class="routine-item"><div class="routine-symbol symbol-blue">P</div><div class="routine-info"><strong>Pierna completa</strong><span>7 ejercicios · 60 min aprox.</span></div><span class="routine-level">Completa</span></article>
+            </div>
+          </section>
+
+          <section class="panel week-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SEGUIMIENTO</p><h2>Esta semana</h2></div><span class="week-badge">Ejemplo</span></div>
+            <div class="week-chart" aria-label="Gráfico de actividad semanal de ejemplo">
+              <div class="chart-column"><div class="bar-wrap"><span class="bar" style="height:42%"></span></div><small>L</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar" style="height:72%"></span></div><small>M</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar muted-bar" style="height:8%"></span></div><small>X</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar" style="height:88%"></span></div><small>J</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar muted-bar" style="height:8%"></span></div><small>V</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar" style="height:57%"></span></div><small>S</small></div>
+              <div class="chart-column"><div class="bar-wrap"><span class="bar muted-bar" style="height:8%"></span></div><small>D</small></div>
+            </div>
+            <div class="chart-legend"><span><i></i> Actividad registrada</span><strong>3 días activos</strong></div>
+          </section>
+        </div>
+        <p class="demo-disclaimer">Esta página es un prototipo visual de FitPlan. Los nombres, cifras y entrenamientos mostrados son datos de ejemplo.</p>
+      </section>
+
+      <section class="page-section" id="seccion-rutinas">
+        <div class="welcome-row compact-welcome"><div><p class="eyebrow">ORGANIZA TU ENTRENAMIENTO</p><h1>Mis rutinas</h1><p class="intro-text">Crea y consulta tus planes de entrenamiento.</p></div><button class="button button-primary" data-abrir-modal="modal-rutina"><span>＋</span> Nueva rutina</button></div>
+        <div class="filter-row"><span class="filter-chip selected">Todas</span><span class="filter-chip">Fuerza</span><span class="filter-chip">Completa</span><span class="muted-note">Rutinas de ejemplo y creadas en esta sesión</span></div>
+        <div class="routine-cards" id="lista-rutinas">
+          <article class="routine-card"><div class="routine-card-top"><div class="routine-symbol symbol-lime">P</div><span class="routine-level">Fuerza</span></div><h3>Pecho y tríceps</h3><p>Una sesión centrada en trabajar el tren superior.</p><div class="routine-meta"><span>▤ 6 ejercicios</span><span>◷ 50 min</span></div><button class="outline-button" data-ver-rutina="Pecho y tríceps">Ver ejercicios →</button></article>
+          <article class="routine-card"><div class="routine-card-top"><div class="routine-symbol symbol-peach">E</div><span class="routine-level">Fuerza</span></div><h3>Espalda y bíceps</h3><p>Trabajo de espalda y brazos en una misma sesión.</p><div class="routine-meta"><span>▤ 5 ejercicios</span><span>◷ 45 min</span></div><button class="outline-button" data-ver-rutina="Espalda y bíceps">Ver ejercicios →</button></article>
+          <article class="routine-card"><div class="routine-card-top"><div class="routine-symbol symbol-blue">P</div><span class="routine-level">Completa</span></div><h3>Pierna completa</h3><p>Una rutina enfocada en el tren inferior.</p><div class="routine-meta"><span>▤ 7 ejercicios</span><span>◷ 60 min</span></div><button class="outline-button" data-ver-rutina="Pierna completa">Ver ejercicios →</button></article>
+        </div>
+        <p class="demo-disclaimer">Las rutinas iniciales son ejemplos para enseñar el diseño previsto. Las nuevas rutinas se guardan solo en este navegador durante la demostración.</p>
+      </section>
+
+      <section class="page-section" id="seccion-entrenamientos">
+        <div class="welcome-row compact-welcome"><div><p class="eyebrow">TU HISTORIAL</p><h1>Entrenamientos</h1><p class="intro-text">Consulta las sesiones realizadas y registra una nueva.</p></div><button class="button button-primary" data-abrir-modal="modal-entrenamiento"><span>＋</span> Registrar sesión</button></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><p class="eyebrow">ÚLTIMA ACTIVIDAD</p><h2>Sesiones recientes</h2></div><span class="week-badge">Datos de ejemplo</span></div><div class="history-list" id="lista-entrenamientos"><article class="history-item"><div class="history-date"><strong>12</strong><small>NOV</small></div><div class="history-info"><strong>Pecho y tríceps</strong><span>6 ejercicios · 52 minutos</span></div><span class="history-status">Completado</span></article><article class="history-item"><div class="history-date"><strong>10</strong><small>NOV</small></div><div class="history-info"><strong>Espalda y bíceps</strong><span>5 ejercicios · 48 minutos</span></div><span class="history-status">Completado</span></article><article class="history-item"><div class="history-date"><strong>08</strong><small>NOV</small></div><div class="history-info"><strong>Pierna completa</strong><span>7 ejercicios · 61 minutos</span></div><span class="history-status">Completado</span></article></div></div>
+        <p class="demo-disclaimer">El historial está rellenado con sesiones ficticias para mostrar cómo se verá esta sección.</p>
+      </section>
+
+      <section class="page-section" id="seccion-progreso">
+        <div class="welcome-row compact-welcome"><div><p class="eyebrow">MIRA TU EVOLUCIÓN</p><h1>Mi progreso</h1><p class="intro-text">Una vista general de tu actividad y constancia.</p></div></div>
+        <div class="stats-grid progress-stats"><article class="stat-card"><div class="stat-icon green">◷</div><div class="stat-label">Sesiones de ejemplo</div><div class="stat-number" id="total-sesiones-progreso">8</div><div class="stat-foot">Actividad acumulada</div></article><article class="stat-card"><div class="stat-icon orange">▤</div><div class="stat-label">Rutinas disponibles</div><div class="stat-number" id="total-rutinas-progreso">3</div><div class="stat-foot">Planes organizados</div></article><article class="stat-card"><div class="stat-icon violet">✦</div><div class="stat-label">Objetivo</div><div class="stat-number">Constancia</div><div class="stat-foot">Entrenar a tu propio ritmo</div></article></div>
+        <div class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD SEMANAL</p><h2>Días de entrenamiento</h2></div><span class="week-badge">Semana de ejemplo</span></div><div class="progress-bars"><div><span>Lunes</span><div class="progress-track"><i style="width:55%"></i></div><strong>1 sesión</strong></div><div><span>Martes</span><div class="progress-track"><i style="width:85%"></i></div><strong>1 sesión</strong></div><div><span>Jueves</span><div class="progress-track"><i style="width:68%"></i></div><strong>1 sesión</strong></div><div><span>Sábado</span><div class="progress-track"><i style="width:35%"></i></div><strong>1 sesión</strong></div></div></div>
+        <p class="demo-disclaimer">Los indicadores de esta página son orientativos y no proceden todavía de una base de datos real.</p>
+      </section>
+
+      <footer class="footer"><span>FITPLAN © 2026</span><span>Organiza. Entrena. Progresa.</span><a data-repo-link href="#repositorio" target="_blank" rel="noopener noreferrer">Código del proyecto ↗</a></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-entrenamiento" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-entrenamiento">
+      <button class="modal-close" data-cerrar-modal aria-label="Cerrar">×</button>
+      <p class="eyebrow">SEGUIMIENTO</p><h2 id="titulo-modal-entrenamiento">Registrar entrenamiento</h2><p class="modal-intro">Añade una sesión de ejemplo a tu historial.</p>
+      <form id="form-entrenamiento"><label for="nombre-entrenamiento">Nombre de la rutina</label><input id="nombre-entrenamiento" type="text" placeholder="Ej. Pecho y tríceps" required><div class="form-two"><div><label for="minutos-entrenamiento">Duración (minutos)</label><input id="minutos-entrenamiento" type="number" min="1" max="300" value="45" required></div><div><label for="ejercicios-entrenamiento">N.º de ejercicios</label><input id="ejercicios-entrenamiento" type="number" min="1" max="30" value="5" required></div></div><button class="button button-primary full-button" type="submit">Guardar en esta demo</button></form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-rutina" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-rutina">
+      <button class="modal-close" data-cerrar-modal aria-label="Cerrar">×</button>
+      <p class="eyebrow">PLANIFICACIÓN</p><h2 id="titulo-modal-rutina">Crear nueva rutina</h2><p class="modal-intro">Prueba a añadir una rutina. Se mostrará en esta página.</p>
+      <form id="form-rutina"><label for="nombre-rutina">Nombre de la rutina</label><input id="nombre-rutina" type="text" placeholder="Ej. Hombros y abdominales" required><label for="tipo-rutina">Tipo de rutina</label><select id="tipo-rutina"><option>Fuerza</option><option>Completa</option><option>Cardio</option></select><div class="form-two"><div><label for="cantidad-ejercicios">N.º de ejercicios</label><input id="cantidad-ejercicios" type="number" min="1" max="30" value="5" required></div><div><label for="duracion-rutina">Duración (min)</label><input id="duracion-rutina" type="number" min="1" max="300" value="45" required></div></div><button class="button button-primary full-button" type="submit">Crear rutina en esta demo</button></form>
+    </div>
+  </div>
+
+  <div class="toast" id="mensaje-toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
